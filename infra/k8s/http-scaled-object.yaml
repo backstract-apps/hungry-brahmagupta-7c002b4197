@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: hungry-brahmagupta-7c002b4197-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-2-backstractelb-552bf3-coll-4acc714216194e38a645e27d08085045/ # e.g. /infallible-naveen-... hungry-brahmagupta-7c002b4197/
+  scaleTargetRef:
+    name: hungry-brahmagupta-7c002b4197-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: hungry-brahmagupta-7c002b4197-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
